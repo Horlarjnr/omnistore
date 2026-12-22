@@ -7,8 +7,8 @@ A modern e-commerce storefront homepage built with React and Vite (Week 1 – Pr
 - Product data kept separate in `src/data/products.js` and passed to cards through props
 - Product list rendered with `.map()` and unique `key`s
 - Prices formatted in Nigerian Naira (NGN)
-- Add to Cart updates the cart count in the header
-- Search by product name, category filtering, "View All Products"
+- Shopping cart drawer: add, increase, decrease and remove items, with live count and Naira subtotal
+- Live product search by name, category filtering, "View All Products"
 - Newsletter form with basic validation feedback
 - Responsive layout (4 / 2 / 1 columns)
 
@@ -22,8 +22,9 @@ Then open the local URL shown in the terminal (usually http://localhost:5173).
 ## Project structure
 ```
 src/
-├── components/   Header, Hero, ProductCard, ProductGrid, Footer
+├── components/   Header, Hero, ProductCard, ProductGrid, Cart, CartItem, Footer
 ├── data/         products.js
+├── utils/        formatNaira.js
 ├── App.jsx
 ├── App.css
 ├── index.css
