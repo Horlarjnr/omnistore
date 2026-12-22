@@ -1,7 +1,16 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Search, X } from "lucide-react";
 import ProductCard from "./ProductCard.jsx";
 
-export default function ProductGrid({ products, activeCategory, onAddToCart, onViewAll }) {
+export default function ProductGrid({
+  products,
+  search,
+  activeCategory,
+  onClearSearch,
+  onAddToCart,
+  onViewAll,
+}) {
+  const searchTerm = search.trim();
+
   return (
     <section id="products" className="products container" aria-labelledby="products-title">
       <div className="products__header">
@@ -13,6 +22,18 @@ export default function ProductGrid({ products, activeCategory, onAddToCart, onV
               : `Showing: ${activeCategory}`}
           </p>
         </div>
+        {searchTerm && (
+          <div className="search-indicator">
+            <Search size={18} aria-hidden="true" />
+            <span role="status">
+              {products.length} {products.length === 1 ? "result" : "results"} for "{searchTerm}"
+            </span>
+            <button type="button" className="icon-button" aria-label="Clear search" onClick={onClearSearch}>
+              <X size={16} />
+            </button>
+          </div>
+        )}
+
         <button type="button" className="btn btn--outline" onClick={onViewAll}>
           View All Products <ArrowRight size={16} />
         </button>
@@ -27,8 +48,9 @@ export default function ProductGrid({ products, activeCategory, onAddToCart, onV
       ) : (
         <div className="products__empty">
           <img src="/assets/states/empty-products.png" alt="" />
-          <p>No products matched your search.</p>
-          <button type="button" className="btn btn--primary" onClick={onViewAll}>Browse Products</button>
+          <h3>No products found</h3>
+          <p>Try searching with another product name.</p>
+          <button type="button" className="btn btn--primary" onClick={onClearSearch}>Clear Search</button>
         </div>
       )}
     </section>

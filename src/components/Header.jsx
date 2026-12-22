@@ -2,9 +2,16 @@ import { useState } from "react";
 import { Search, ShoppingCart, ChevronDown, Menu, X } from "lucide-react";
 import { categories } from "../data/products.js";
 
-export default function Header({ cartCount, searchQuery, onSearchChange, onShop, onSelectCategory }) {
+export default function Header({
+  search,
+  setSearch,
+  onSearchSubmit,
+  cartCount,
+  openCart,
+  onShop,
+  onSelectCategory,
+}) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
   const [categoriesOpen, setCategoriesOpen] = useState(false);
 
   const closeMenus = () => {
@@ -64,43 +71,45 @@ export default function Header({ cartCount, searchQuery, onSearchChange, onShop,
           <a href="#footer" className="nav__link" onClick={closeMenus}>Contact</a>
         </nav>
 
+        <form
+          className="header__search"
+          role="search"
+          onSubmit={(event) => {
+            event.preventDefault();
+            onSearchSubmit();
+          }}
+        >
+          <Search size={18} aria-hidden="true" />
+          <input
+            type="search"
+            placeholder="Search products..."
+            aria-label="Search products"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </form>
+
         <div className="header__actions">
           <button
             type="button"
-            className="icon-button"
-            aria-label="Toggle search"
-            aria-expanded={searchOpen}
-            onClick={() => setSearchOpen((open) => !open)}
+            className="icon-button cart-icon"
+            aria-label={`Open cart, ${cartCount} items`}
+            onClick={openCart}
           >
-            <Search size={22} />
-          </button>
-          <div className="cart-icon" aria-label={`Cart with ${cartCount} items`}>
             <ShoppingCart size={28} />
             <span className="cart-icon__count">{cartCount}</span>
-          </div>
+          </button>
           <button
             type="button"
             className="icon-button header__menu-toggle"
             aria-label="Toggle menu"
+            aria-expanded={menuOpen}
             onClick={() => setMenuOpen((open) => !open)}
           >
             {menuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </div>
-
-      {searchOpen && (
-        <div className="searchbar container">
-          <Search size={18} />
-          <input
-            type="search"
-            placeholder="Search products..."
-            value={searchQuery}
-            onChange={(event) => onSearchChange(event.target.value)}
-            autoFocus
-          />
-        </div>
-      )}
     </header>
   );
 }
