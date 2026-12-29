@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { X, ShoppingBag, ShoppingCart, ArrowRight } from "lucide-react";
 import CartItem from "./CartItem.jsx";
-import { products } from "../data/products.js";
 import { formatNaira } from "../utils/formatNaira.js";
 
 export default function Cart({
@@ -46,7 +45,6 @@ export default function Cart({
                 <CartItem
                   key={item.id}
                   item={item}
-                  image={products.find((product) => product.id === item.id)?.image}
                   increaseQuantity={increaseQuantity}
                   decreaseQuantity={decreaseQuantity}
                   removeFromCart={removeFromCart}

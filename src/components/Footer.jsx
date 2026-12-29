@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { categories } from "../data/products.js";
+import { Link } from "react-router-dom";
 
 const socials = [
   {
@@ -20,7 +20,7 @@ const socials = [
   },
 ];
 
-export default function Footer({ onSelectCategory, onShop }) {
+export default function Footer({ categories, onSelectCategory, onShop }) {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
 
@@ -49,8 +49,16 @@ export default function Footer({ onSelectCategory, onShop }) {
         <nav className="footer__col" aria-label="Quick links">
           <h3>Quick Links</h3>
           <ul>
-            <li><a href="#top">Home</a></li>
-            <li><a href="#products" onClick={onShop}>Shop</a></li>
+            <li><Link to="/">Home</Link></li>
+            <li><Link
+                to="/"
+                onClick={(event) => {
+                  event.preventDefault();
+                  onShop();
+                }}
+              >
+                Shop
+              </Link></li>
             <li><a href="#footer">About</a></li>
             <li><a href="#footer">Contact</a></li>
           </ul>
@@ -59,14 +67,17 @@ export default function Footer({ onSelectCategory, onShop }) {
         <nav className="footer__col" aria-label="Product categories">
           <h3>Categories</h3>
           <ul>
-            {categories.filter((c) => c !== "Accessories").map((category) => (
-              <li key={category}>
-                <a
-                  href="#products"
-                  onClick={() => onSelectCategory(category)}
+            {categories.map(({ slug, name }) => (
+              <li key={slug}>
+                <Link
+                  to="/"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    onSelectCategory(slug);
+                  }}
                 >
-                  {category}
-                </a>
+                  {name}
+                </Link>
               </li>
             ))}
           </ul>

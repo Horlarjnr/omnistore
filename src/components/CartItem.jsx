@@ -1,13 +1,13 @@
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { formatNaira } from "../utils/formatNaira.js";
 
-export default function CartItem({ item, image, increaseQuantity, decreaseQuantity, removeFromCart }) {
-  const { id, title, price, qty } = item;
+export default function CartItem({ item, increaseQuantity, decreaseQuantity, removeFromCart }) {
+  const { id, title, price, qty, image } = item;
 
   return (
     <li className="cart-item">
       <div className="cart-item__image">
-        <img src={image} alt="" />
+        {image && <img src={image} alt="" />}
       </div>
 
       <div className="cart-item__details">

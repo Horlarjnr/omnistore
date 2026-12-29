@@ -1,10 +1,13 @@
 import { ArrowRight, Search, X } from "lucide-react";
 import ProductCard from "./ProductCard.jsx";
+import { formatCategory } from "../utils/formatCategory.js";
 
 export default function ProductGrid({
   products,
   search,
+  categories,
   activeCategory,
+  onCategoryChange,
   onClearSearch,
   onAddToCart,
   onViewAll,
@@ -19,7 +22,7 @@ export default function ProductGrid({
           <p className="products__subtitle">
             {activeCategory === "All"
               ? "Explore our range of top-quality products"
-              : `Showing: ${activeCategory}`}
+              : `Showing: ${formatCategory(activeCategory)}`}
           </p>
         </div>
         {searchTerm && (
@@ -37,6 +40,20 @@ export default function ProductGrid({
         <button type="button" className="btn btn--outline" onClick={onViewAll}>
           View All Products <ArrowRight size={16} />
         </button>
+      </div>
+
+      <div className="filters" role="group" aria-label="Filter by category">
+        {[{ slug: "All", name: "All" }, ...categories].map(({ slug, name }) => (
+          <button
+            key={slug}
+            type="button"
+            className={slug === activeCategory ? "filters__button filters__button--active" : "filters__button"}
+            aria-pressed={slug === activeCategory}
+            onClick={() => onCategoryChange(slug)}
+          >
+            {name}
+          </button>
+        ))}
       </div>
 
       {products.length > 0 ? (

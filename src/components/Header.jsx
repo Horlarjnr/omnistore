@@ -1,6 +1,6 @@
 import { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { Search, ShoppingCart, ChevronDown, Menu, X } from "lucide-react";
-import { categories } from "../data/products.js";
 
 export default function Header({
   search,
@@ -9,8 +9,10 @@ export default function Header({
   cartCount,
   openCart,
   onShop,
+  categories,
   onSelectCategory,
 }) {
+  const { pathname } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [categoriesOpen, setCategoriesOpen] = useState(false);
 
@@ -22,22 +24,32 @@ export default function Header({
   return (
     <header className="header">
       <div className="header__bar container">
-        <a href="#top" className="header__logo" aria-label="OmniStore home">
+        <Link to="/" className="header__logo" aria-label="OmniStore home">
           <img src="/assets/logo/omnistore-logo.png" alt="OmniStore" />
-        </a>
+        </Link>
 
         <nav className={`nav ${menuOpen ? "nav--open" : ""}`} aria-label="Main navigation">
-          <a href="#top" className="nav__link nav__link--active" onClick={closeMenus}>Home</a>
-          <a
-            href="#products"
-            className="nav__link"
+          <Link
+            to="/"
+            className={`nav__link ${pathname === "/" ? "nav__link--active" : ""}`}
             onClick={() => {
+              closeMenus();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+          >
+            Home
+          </Link>
+          <Link
+            to="/"
+            className="nav__link"
+            onClick={(event) => {
+              event.preventDefault();
               onShop();
               closeMenus();
             }}
           >
             Shop
-          </a>
+          </Link>
 
           <div className="nav__dropdown">
             <button
@@ -50,16 +62,16 @@ export default function Header({
             </button>
             {categoriesOpen && (
               <ul className="nav__menu">
-                {categories.map((category) => (
-                  <li key={category}>
+                {categories.map(({ slug, name }) => (
+                  <li key={slug}>
                     <button
                       type="button"
                       onClick={() => {
-                        onSelectCategory(category);
+                        onSelectCategory(slug);
                         closeMenus();
                       }}
                     >
-                      {category}
+                      {name}
                     </button>
                   </li>
                 ))}
